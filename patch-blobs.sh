@@ -17,7 +17,7 @@ if [ -f "${COMM_LIB}/hw/camera.universal7870.so" ]; then
 fi
 
 # 3. Device-specific camera blobs
-for dev in j7xelte j7velte; do
+for dev in j7xelte j7velte on7xelte; do
     dev_lib="${TOP_DIR}/vendor/samsung/${dev}/proprietary/vendor/lib"
     if [ -f "${dev_lib}/libexynoscamera.so" ]; then
         patchelf --replace-needed libgui.so libgui_vendor.so "${dev_lib}/libexynoscamera.so"
