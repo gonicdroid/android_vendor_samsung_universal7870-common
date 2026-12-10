@@ -97,8 +97,30 @@ PRODUCT_COPY_FILES += \
     vendor/samsung/universal7870-common/proprietary/vendor/etc/plmn_delta_hktw.bin:$(TARGET_COPY_OUT_VENDOR)/etc/plmn_delta_hktw.bin \
     vendor/samsung/universal7870-common/proprietary/vendor/etc/plmn_delta_usacdma.bin:$(TARGET_COPY_OUT_VENDOR)/etc/plmn_delta_usacdma.bin \
     vendor/samsung/universal7870-common/proprietary/vendor/etc/plmn_delta_usagsm.bin:$(TARGET_COPY_OUT_VENDOR)/etc/plmn_delta_usagsm.bin \
-    vendor/samsung/universal7870-common/proprietary/vendor/etc/plmn_se13.bin:$(TARGET_COPY_OUT_VENDOR)/etc/plmn_se13.bin
+    vendor/samsung/universal7870-common/proprietary/vendor/etc/plmn_se13.bin:$(TARGET_COPY_OUT_VENDOR)/etc/plmn_se13.bin \
+    vendor/samsung/universal7870-common/proprietary/system/bin/imsd:$(TARGET_COPY_OUT_SYSTEM)/bin/imsd \
+    vendor/samsung/universal7870-common/proprietary/system/etc/init/imsd.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/imsd.rc \
+    vendor/samsung/universal7870-common/proprietary/system/etc/permissions/epdgmanager_library.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/epdgmanager_library.xml \
+    vendor/samsung/universal7870-common/proprietary/system/etc/permissions/imsmanager_library.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/imsmanager_library.xml \
+    vendor/samsung/universal7870-common/proprietary/system/etc/permissions/privapp-permissions-com.sec.imsservice.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/privapp-permissions-com.sec.imsservice.xml \
+    vendor/samsung/universal7870-common/proprietary/system/etc/permissions/rcsopenapi_library.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/rcsopenapi_library.xml \
+    vendor/samsung/universal7870-common/proprietary/system/etc/permissions/svemanager_library.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/svemanager_library.xml \
+    vendor/samsung/universal7870-common/proprietary/system/etc/permissions/vsimservice_library.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/vsimservice_library.xml \
+    vendor/samsung/universal7870-common/proprietary/system/framework/EpdgManager.jar:$(TARGET_COPY_OUT_SYSTEM)/framework/EpdgManager.jar \
+    vendor/samsung/universal7870-common/proprietary/system/framework/imsmanager.jar:$(TARGET_COPY_OUT_SYSTEM)/framework/imsmanager.jar \
+    vendor/samsung/universal7870-common/proprietary/system/framework/rcsopenapi.jar:$(TARGET_COPY_OUT_SYSTEM)/framework/rcsopenapi.jar \
+    vendor/samsung/universal7870-common/proprietary/system/framework/svemanager.jar:$(TARGET_COPY_OUT_SYSTEM)/framework/svemanager.jar \
+    vendor/samsung/universal7870-common/proprietary/system/framework/vsimmanager.jar:$(TARGET_COPY_OUT_SYSTEM)/framework/vsimmanager.jar \
+    vendor/samsung/universal7870-common/proprietary/system/lib/libAudioTranscoder.so:$(TARGET_COPY_OUT_SYSTEM)/lib/libAudioTranscoder.so \
+    vendor/samsung/universal7870-common/proprietary/system/lib/libSRTP.so:$(TARGET_COPY_OUT_SYSTEM)/lib/libSRTP.so \
+    vendor/samsung/universal7870-common/proprietary/system/lib/libaresdns.so:$(TARGET_COPY_OUT_SYSTEM)/lib/libaresdns.so \
+    vendor/samsung/universal7870-common/proprietary/system/lib/libcurl2.so:$(TARGET_COPY_OUT_SYSTEM)/lib/libcurl2.so \
+    vendor/samsung/universal7870-common/proprietary/system/lib/libevs_float.so:$(TARGET_COPY_OUT_SYSTEM)/lib/libevs_float.so \
+    vendor/samsung/universal7870-common/proprietary/system/lib/libmediarelayengine.so:$(TARGET_COPY_OUT_SYSTEM)/lib/libmediarelayengine.so \
+    vendor/samsung/universal7870-common/proprietary/system/lib/libresampler_ims.so:$(TARGET_COPY_OUT_SYSTEM)/lib/libresampler_ims.so \
+    vendor/samsung/universal7870-common/proprietary/system/lib/libsec-ims.so:$(TARGET_COPY_OUT_SYSTEM)/lib/libsec-ims.so
 
 PRODUCT_PACKAGES += \
+    imsservice \
     libril \
     libGLES_mali
