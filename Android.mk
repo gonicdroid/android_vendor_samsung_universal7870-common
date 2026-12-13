@@ -135,6 +135,11 @@ LOCAL_MODULE_SUFFIX := $(COMMON_ANDROID_PACKAGE_SUFFIX)
 LOCAL_CERTIFICATE := platform
 LOCAL_PRIVILEGED_MODULE := true
 LOCAL_DEX_PREOPT := false
+LOCAL_USES_LIBRARIES := imsmanager org.apache.http.legacy
+LOCAL_OPTIONAL_USES_LIBRARIES := \
+    rcsopenapi svemanager secimshttpclient vsimmanager EpdgManager \
+    telephony-common ims-common cmcp2phelper cmcsettingapi
+LOCAL_ENFORCE_USES_LIBRARIES := false
 include $(BUILD_PREBUILT)
 
 endif
