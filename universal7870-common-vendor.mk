@@ -97,7 +97,12 @@ PRODUCT_COPY_FILES += \
     vendor/samsung/universal7870-common/proprietary/vendor/etc/plmn_delta_hktw.bin:$(TARGET_COPY_OUT_VENDOR)/etc/plmn_delta_hktw.bin \
     vendor/samsung/universal7870-common/proprietary/vendor/etc/plmn_delta_usacdma.bin:$(TARGET_COPY_OUT_VENDOR)/etc/plmn_delta_usacdma.bin \
     vendor/samsung/universal7870-common/proprietary/vendor/etc/plmn_delta_usagsm.bin:$(TARGET_COPY_OUT_VENDOR)/etc/plmn_delta_usagsm.bin \
-    vendor/samsung/universal7870-common/proprietary/vendor/etc/plmn_se13.bin:$(TARGET_COPY_OUT_VENDOR)/etc/plmn_se13.bin \
+    vendor/samsung/universal7870-common/proprietary/vendor/etc/plmn_se13.bin:$(TARGET_COPY_OUT_VENDOR)/etc/plmn_se13.bin
+
+WITH_SAMSUNG_IMS ?= true
+
+ifeq ($(WITH_SAMSUNG_IMS),true)
+PRODUCT_COPY_FILES += \
     vendor/samsung/universal7870-common/proprietary/system/bin/imsd:$(TARGET_COPY_OUT_SYSTEM)/bin/imsd \
     vendor/samsung/universal7870-common/proprietary/system/etc/init/imsd.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/imsd.rc \
     vendor/samsung/universal7870-common/proprietary/system/etc/permissions/epdgmanager_library.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/epdgmanager_library.xml \
@@ -121,6 +126,9 @@ PRODUCT_COPY_FILES += \
     vendor/samsung/universal7870-common/proprietary/system/lib/libsec-ims.so:$(TARGET_COPY_OUT_SYSTEM)/lib/libsec-ims.so
 
 PRODUCT_PACKAGES += \
-    imsservice \
+    imsservice
+endif
+
+PRODUCT_PACKAGES += \
     libril \
     libGLES_mali
