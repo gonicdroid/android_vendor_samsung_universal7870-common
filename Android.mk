@@ -17,7 +17,9 @@ LOCAL_PATH := $(call my-dir)
 ifneq ($(filter j7xelte j7velte on7xelte on7xreflte,$(TARGET_DEVICE)),)
 
 include $(CLEAR_VARS)
-LOCAL_MODULE := libril
+LOCAL_MODULE := libril.samsung
+LOCAL_MODULE_STEM := libril
+LOCAL_OVERRIDES_MODULES := libril
 LOCAL_MODULE_OWNER := samsung
 LOCAL_SRC_FILES := proprietary/vendor/lib/libril.so
 LOCAL_MODULE_TAGS := optional

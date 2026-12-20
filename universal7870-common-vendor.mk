@@ -130,5 +130,5 @@ PRODUCT_PACKAGES += \
 endif
 
 PRODUCT_PACKAGES += \
-    libril \
+    libril.samsung \
     libGLES_mali
