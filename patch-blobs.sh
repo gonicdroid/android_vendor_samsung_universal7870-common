@@ -63,3 +63,20 @@ with open(so_path, "r+b") as f:
         print(f"libkeymaster_portable.so: warning, unexpected bytes at 0x{offset:x}: {data.hex()}", file=sys.stderr)
 EOF
 fi
+
+# 5. Keymaster 3.0 blobs: redirect libcrypto.so to libcrypto-v33.so
+# Android 16 BoringSSL changed HMAC_CTX size, causing stack corruption in
+# Samsung's Android 10 keymaster 3.0 blobs (ComputeHmac SIGABRT).
+for km_so in \
+    "${COMM_LIB}/libkeymaster2_mdfpp.so" \
+    "${COMM_LIB}/libkeymaster3device.so" \
+    "${COMM_LIB}/libkeymaster_helper_vendor.so" \
+    "${COMM_LIB}/libkeymaster_portable.so" \
+    "${COMM_LIB}/libpuresoftkeymasterdevice.so" \
+    "${COMM_LIB}/libskeymaster3device.so" \
+    "${COMM_LIB}/libsoftkeymasterdevice.so" \
+    "${COMM_LIB}/hw/android.hardware.keymaster@3.0-impl.so"; do
+    if [ -f "${km_so}" ]; then
+        patchelf --replace-needed libcrypto.so libcrypto-v33.so "${km_so}"
+    fi
+done
